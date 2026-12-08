@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artifact title</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f8f9fa; --surface: #ffffff; --surface-2: #f2f4f6;
+    --border: #e2e6ea; --border-soft: #ebeef1;
+    --ink: #262b33; --ink-soft: #5b6472; --ink-faint: #6b7280;
+    --accent: #d9591a; --accent-ink: #a8420f; --accent-soft: #fdece0; --accent-line: #f3c7a6;
+    --neutral-text: #3f4652; --neutral-fill: #eef0f2; --neutral-line: #d7dbe0;
+    --high-text: #b3261e; --high-fill: #fbe9e7; --high-line: #f0c4bf;
+    --med-text: #7a5c00; --med-fill: #f7f0d6; --med-line: #e8d99a;
+    --low-text: #6b7280; --low-fill: #f0f1f3; --low-line: #dde0e4;
+    --shadow: 0 1px 2px rgba(38,43,51,0.04), 0 6px 20px -10px rgba(38,43,51,0.12);
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Source Sans 3", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 16px; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 1rem/1.55 var(--sans);
+  }
+  .page {
+    max-width: 860px; margin: 0 auto;
+    padding: clamp(24px, 5vw, 56px) 16px;
+    display: flex; flex-direction: column; gap: 28px;
+  }
+  h1, h2 { font-family: var(--serif); font-weight: 600; margin: 0; }
+  h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.1; }
+  h2 { font-size: 1.35rem; margin-bottom: 12px; }
+  p { margin: 0; }
+  .eyebrow {
+    font: 500 0.72rem var(--mono); text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--accent-ink); margin-bottom: 10px;
+  }
+  .intro { font-size: 1.1rem; color: var(--ink-soft); margin-top: 12px; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .label {
+    font: 500 0.7rem var(--mono); text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--accent-ink);
+  }
+  .card .title { font-weight: 700; margin: 4px 0; }
+  .card .body { color: var(--ink-soft); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+
+  .callout {
+    background: var(--accent-soft); border: 1px solid var(--accent-line);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .callout ul { margin: 6px 0 0; padding-left: 1.2em; }
+
+  .numbered { display: flex; flex-direction: column; gap: 10px; }
+  .item { display: grid; grid-template-columns: 2.4rem 1fr; }
+  .item .num { font: 500 0.9rem var(--mono); color: var(--ink-faint); padding-top: 2px; }
+  .sub { margin-top: 6px; color: var(--ink-soft); }
+  .sub .tiny {
+    font: 500 0.66rem var(--mono); text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--ink-faint); margin-right: 6px;
+  }
+
+  .tag {
+    display: inline-block; font: 500 0.7rem var(--mono); text-transform: uppercase;
+    letter-spacing: 0.04em; padding: 2px 9px; border-radius: 999px;
+  }
+  .tag.easy { color: #1f7a4d; background: #e3f3ea; }
+  .tag.medium { color: #8a5a00; background: #fbf0d9; }
+  .tag.hard { color: #a8420f; background: #fdece0; }
+  .tag.high { color: var(--high-text); background: var(--high-fill); }
+  .tag.low { color: var(--low-text); background: var(--low-fill); }
+
+  code {
+    font: 0.88em var(--mono); background: var(--paper);
+    border: 1px solid var(--border); border-radius: 4px; padding: 0 4px;
+  }
+  details { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+  details p { color: var(--ink-soft); }
+
+  footer {
+    font: 400 0.78rem var(--mono); color: var(--ink-faint);
+    border-top: 1px solid var(--border); padding-top: 12px;
+  }
+
+  @media print {
+    @page { size: letter; margin: 0.5in 0.6in; }
+    html { font-size: 12.5px; }
+    body { background: #fff; }
+    .page { padding: 0; gap: 16px; max-width: none; }
+    .card, .callout, details { padding: 10px 12px; box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <div class="eyebrow">Project · Step 2 · Extend it together</div>
+    <h1>Artifact title</h1>
+    <p class="intro">One or two sentences that tell the reader what this page is and what to do with it.</p>
+  </header>
+
+  <section>
+    <h2>Results</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="label">Outcome</div>
+        <div class="title">First result</div>
+        <p class="body">A short, plain description of what happened.</p>
+      </div>
+      <div class="card">
+        <div class="label">Decision</div>
+        <div class="title">Second result</div>
+        <p class="body">Lead with what the reader came for.</p>
+      </div>
+      <div class="card">
+        <div class="label">Next</div>
+        <div class="title">Third result</div>
+        <p class="body">Keep it calm and short.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="callout">
+    <strong>Rules</strong>
+    <ul>
+      <li>Keep notes short.</li>
+      <li>Use orange for emphasis and markers only.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Tasks</h2>
+    <div class="numbered">
+      <div class="card item">
+        <div class="num">01</div>
+        <div>
+          <div class="title">Set up the thing <span class="tag easy">Easy</span></div>
+          <p class="body">Run <code>make setup</code> and check the output.</p>
+          <p class="sub"><span class="tiny">Done when</span>The setup command exits cleanly.</p>
+        </div>
+      </div>
+      <div class="card item">
+        <div class="num">02</div>
+        <div>
+          <div class="title">Extend it <span class="tag hard">Hard</span></div>
+          <p class="body">Add the second piece on top of the first.</p>
+          <p class="sub"><span class="tiny">Done when</span>Both pieces work together.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <details>
+    <summary>How this was made</summary>
+    <p>Process detail such as costs, logs and phases goes here, collapsed by default.</p>
+  </details>
+
+  <footer>Updated 2026-12-08</footer>
+</main>
+</body>
+</html>

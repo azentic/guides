@@ -4,7 +4,7 @@ Public guides from Azentic: formatting and style guides, conventions, and other 
 
 ## Contents
 
-_Nothing here yet. Each guide will go in its own folder or Markdown file and be listed here._
+- [Artifact style guide](artifact-style/): how to build HTML artifacts (pages, docs, briefs, reports), with a starter [template](artifact-style/template.html).
 
 ## Contributing
 

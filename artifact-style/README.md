@@ -86,7 +86,14 @@ From Google Fonts:
 - **Card rows:** CSS grid, for example 3 columns that collapse to 1 below 680px.
 - **Callout** (rules, key notes): `--accent-soft` fill, `--accent-line` border, radius 10px, short bullet list.
 - **Numbered items:** a card with a 2.4rem left column holding a zero-padded number ("01") in mono `--ink-faint`, then the content.
-- **Tags/pills:** mono 0.7rem uppercase, padding 2px 9px, fully rounded, colored text on a soft fill.
+- **Tags/pills:** mono 0.7rem uppercase, padding 2px 9px, fully rounded, colored text on a soft fill. These are status labels, not links; for navigation use the section nav below.
+- **Sticky section nav:** a bar of link chips pinned to the top of long pages, so readers can jump between sections.
+  - **When:** only on pages with about 4 or more sections. Short pages don't get one.
+  - **Placement:** the first element in the page column, above the header. Hide it in print.
+  - **Bar:** `position: sticky; top: 0; z-index: 20`, padding 12px 0, background `color-mix(in srgb, var(--paper) 92%, transparent)` with `backdrop-filter: blur(6px)`, and a 1px `--border-soft` bottom border.
+  - **Rows:** one row per group of sections, chips wrapping with an 8px gap. Start each row with a group label (mono 0.68rem uppercase, letter-spacing 0.08em, `--ink-faint`), for example "Spec generation". A page with one group can use "On this page". At phone width, rows scroll sideways instead of wrapping.
+  - **Chips:** plain `<a href="#id">` links. Mono 0.74rem, not uppercase, padding 6px 13px, fully rounded, white `--surface` fill, 1px `--border`, `--ink-soft` text. On hover: `--accent-soft` fill, `--accent-line` border, `--accent-ink` text. Use the same words as the section heading.
+  - **Targets:** give each section an `id`, set `scroll-margin-top: 76px` on targets so headings don't land under the bar, and set `html { scroll-behavior: smooth; }`.
 - **Inline code:** mono 0.88em, `--paper` background, 1px border, radius 4px.
 - **"Done when"-style sub-lines:** a tiny mono uppercase label in `--ink-faint`, followed by `--ink-soft` text.
 

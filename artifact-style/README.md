@@ -97,6 +97,27 @@ From Google Fonts:
 - **Inline code:** mono 0.88em, `--paper` background, 1px border, radius 4px.
 - **"Done when"-style sub-lines:** a tiny mono uppercase label in `--ink-faint`, followed by `--ink-soft` text.
 
+## Diagrams (inline SVG)
+
+Hand-drawn `<svg>` in a white card, with a bold one-line claim above it and a mono caption below. Boxes: white fill, 1px `#5b6472` border, radius 6; orange (`--accent-soft` fill, `--accent` border at 1.5px) only for the things we build or the step that matters. A boundary such as a cloud project or a laptop is a large `--surface-2` box with its name in mono 11px at the top left.
+
+**Arrows**
+
+- **Only horizontal and vertical lines.** Draw arrows as `<line>` or `<polyline>` with right-angle bends. No diagonals, no curves.
+- **Line boxes up on a grid.** Boxes in a column share a width and an x; boxes in a row share a y. Then most arrows are one straight segment, and the rest need one or two bends.
+- **Never cross or overlap.** An arrow never passes through a box, a label or another arrow. Route around instead, and keep parallel lines at least 12px apart. Two arrows may share a segment only where they mean "these merge".
+- **Leave and enter at the edges.** Start at the middle of a box's edge, or at evenly spaced points when several arrows use the same edge. End the line about 2px short of the target's border so the head touches it. Keep the last segment at least 12px long so the head shows, and keep bends at least 16px from a box.
+- **Heads:** one `<marker>` per SVG (a 7px filled triangle in `#5b6472`), used as `marker-end`, with a unique id when a page has several SVGs.
+- **Labels:** short mono 10.5px text in `#5b6472`. Put them above a horizontal segment or beside a vertical one, never on a line, a box border or a boundary's edge.
+- **Meaning:** a dashed line or dashed box means "optional" or "only when…" and needs a legend entry. Red dashed (`--high-text`) means refused or stopped.
+
+**Text and checks**
+
+- Box titles Source Sans 13px semibold, details 11.5px. Long identifiers such as env var names in mono 10.5px so they fit.
+- Size the SVG with `viewBox` and let CSS scale it (`width: 100%`, with a `min-width` and a scrolling wrapper on phones).
+- Give the `<svg>` `role="img"` and an `aria-label` that says what the picture shows.
+- Before publishing, render the SVG with headless Chrome and the page's real fonts, and look at it: text inside its box, no crossings, no label on a line.
+
 ## Density and tone
 
 - Calm by default. Lead with what the reader came for: the results, the decision, the tasks.
